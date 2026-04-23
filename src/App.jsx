@@ -160,7 +160,7 @@ const App = () => {
               className="flex items-center justify-center transition-all duration-500 group-hover:opacity-80"
             >
               <img 
-                src="/logo3.png" 
+                src="./logo3.png" 
                 alt="Logo" 
                 className="w-12 h-12 object-contain" // Adjusted size for a clean look
               />
@@ -185,24 +185,18 @@ const App = () => {
           </button>
         </div>
         
-        {view === 'home' && (
-          <div className="flex items-center gap-4 overflow-x-auto no-scrollbar pt-2">
-            {categories.map((cat) => (
-              <button
-                key={cat.name}
-                onClick={() => setActiveCategory(cat.name)}
-                className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] uppercase tracking-widest font-bold whitespace-nowrap transition-all duration-300 ${
-                  activeCategory === cat.name 
-                    ? 'bg-[#5C554E] text-white shadow-lg shadow-[#5C554E]/20' 
-                    : 'text-[#8D8276] hover:bg-[#F7F1E8] hover:text-[#5C554E]'
-                }`}
-              >
-                {cat.icon}
-                {cat.name}
-              </button>
-            ))}
-          </div>
-        )}
+        <div className="flex items-center gap-6">
+          {categories.map((cat) => (
+            <button 
+              key={cat.name} 
+              onClick={() => setActiveCategory(cat.name)} 
+              className={`flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold transition-colors ${activeCategory === cat.name ? 'text-[#5C554E]' : 'text-[#8D8276] hover:text-[#5C554E]'}`}
+            >
+              {cat.icon}
+              {cat.name}
+            </button>
+          ))}
+        </div>  
       </div>
       
       {isMenuOpen && (
